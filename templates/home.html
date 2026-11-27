@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - IronPulse{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Hello, {{ current_user.username }}! 👋</h1>
+    <p class="subtitle">Welcome to <strong>IronPulse</strong> — here is your daily fitness summary.</p>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <h3>Latest BMI</h3>
+            {% if latest_bmi %}
+                <div class="stat-value">{{ latest_bmi.bmi_value }}</div>
+                <div class="stat-sub">{{ latest_bmi.category }}</div>
+            {% else %}
+                <div class="stat-value">--</div>
+                <div class="stat-sub"><a href="{{ url_for('bmi_calculator') }}">Calculate Now</a></div>
+            {% endif %}
+        </div>
+
+        <div class="stat-box">
+            <h3>Daily Calorie Target</h3>
+            {% if latest_calories %}
+                <div class="stat-value">{{ latest_calories.calories }}</div>
+                <div class="stat-sub">kcal / day</div>
+            {% else %}
+                <div class="stat-value">--</div>
+                <div class="stat-sub"><a href="{{ url_for('calorie_calculator') }}">Calculate Now</a></div>
+            {% endif %}
+        </div>
+
+        <div class="stat-box">
+            <h3>Water Intake Today</h3>
+            <div class="stat-value">{{ current_user.water_glasses or 0 }} / 8</div>
+            <div style="margin-top: 8px;">
+                <a href="{{ url_for('update_water', action='add') }}" class="btn btn-sm">+1 Glass</a>
+                <a href="{{ url_for('update_water', action='reset') }}" class="btn btn-outline btn-sm">Reset</a>
+            </div>
+        </div>
+
+        <div class="stat-box">
+            <h3>Last Workout</h3>
+            {% if latest_workout %}
+                <div class="stat-value" style="font-size: 1.15rem;">{{ latest_workout.day_focus }}</div>
+                <div class="stat-sub">{{ latest_workout.duration_mins }} mins logged</div>
+            {% else %}
+                <div class="stat-value">None</div>
+                <div class="stat-sub"><a href="{{ url_for('workout_planner') }}">Start Workout</a></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+            <h2>🏋️ Today's Workout ({{ today_name }}): {{ todays_workout.focus }}</h2>
+            <p class="subtitle" style="margin-bottom: 0;">Level: {{ todays_workout.level }}</p>
+        </div>
+        <a href="{{ url_for('workout_planner') }}" class="btn">Open Full Workout & Timer</a>
+    </div>
+    <table>
+        <thead>
+            <tr><th>Exercise</th><th>Sets & Reps</th><th>Rest</th></tr>
+        </thead>
+        <tbody>
+            {% for ex in todays_workout.exercises %}
+            <tr>
+                <td><strong>{{ ex.name }}</strong></td>
+                <td>{{ ex.sets }}</td>
+                <td>{{ ex.rest }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h2>🥗 Your Active Diet Plan</h2>
+        <a href="{{ url_for('diet_planner') }}" class="btn btn-outline">Generate New Diet Plan</a>
+    </div>
+    {% if latest_diet %}
+        <p class="subtitle">Preference: <strong>{{ latest_diet.diet_type }}</strong> | Goal: <strong>{{ latest_diet.goal }}</strong></p>
+        <div class="meal-grid">
+            <div class="meal-card"><h3>🌅 Breakfast</h3><p>{{ latest_diet.breakfast }}</p></div>
+            <div class="meal-card"><h3>☀️ Lunch</h3><p>{{ latest_diet.lunch }}</p></div>
+            <div class="meal-card"><h3>🌙 Dinner</h3><p>{{ latest_diet.dinner }}</p></div>
+        </div>
+    {% else %}
+        <p>You haven't generated a diet plan yet. Click <strong>Generate New Diet Plan</strong> to create one!</p>
+    {% endif %}
+</div>
+{% endblock %}

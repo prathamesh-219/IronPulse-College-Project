@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Daily Workout Planner - IronPulse{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>🏋️ Daily Gym Workout Schedule</h1>
+    <p class="subtitle">Select a day, use the rest timer between sets, and log your completed workout.</p>
+
+    <div class="day-tabs">
+        {% for day in weekly_workouts.keys() %}
+            <a href="{{ url_for('workout_planner', day=day) }}" class="day-tab {% if day == selected_day %}active{% endif %}">{{ day }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="timer-box">
+        <div>
+            <strong>⏱️ Gym Rest Timer</strong>
+            <div style="font-size: 0.85rem; color: #cbd5e1;">Take a quick break between sets</div>
+        </div>
+        <div class="timer-display" id="rest-timer-display">01:00</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-sm" onclick="startTimer(30)">30s</button>
+            <button type="button" class="btn btn-sm" onclick="startTimer(60)">60s</button>
+            <button type="button" class="btn btn-sm" onclick="startTimer(90)">90s</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:#fff; border-color:#fff;" onclick="stopTimer()">Stop</button>
+        </div>
+    </div>
+
+    <h2>{{ selected_day }} — {{ workout_data.focus }}</h2>
+    <form method="POST">
+        <input type="hidden" name="day_focus" value="{{ selected_day }}: {{ workout_data.focus }}">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 50px;"><input type="checkbox" onclick="toggleAllExercises(this)" checked></th>
+                    <th>Exercise Name</th>
+                    <th>Target Sets & Reps</th>
+                    <th>Recommended Rest</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ex in workout_data.exercises %}
+                <tr>
+                    <td><input type="checkbox" name="completed_exercises" value="{{ ex.name }}" checked></td>
+                    <td><strong>{{ ex.name }}</strong></td>
+                    <td>{{ ex.sets }}</td>
+                    <td>{{ ex.rest }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px; display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+            <div class="form-group" style="margin-bottom: 0; max-width: 220px;">
+                <label>Workout Duration (mins)</label>
+                <input type="number" name="duration_mins" value="45" min="10" max="180" required>
+            </div>
+            <button type="submit" class="btn">✅ Complete & Save Workout Log</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Login - IronPulse{% endblock %}
+{% block content %}
+<div class="card auth-card">
+    <h1>Welcome to IronPulse</h1>
+    <p class="subtitle">Log in to access your workouts, diet plans, and fitness tracker.</p>
+    <form method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-full">Login</button>
+    </form>
+    <p style="text-align: center; margin-top: 16px;">
+        New user? <a href="{{ url_for('register') }}" style="color: #059669; font-weight: 600;">Register here</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Fitness History - IronPulse{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>📊 Your Saved Fitness History</h1>
+    <p class="subtitle">All records below are fetched from the SQLite database for <strong>{{ current_user.username }}</strong>.</p>
+
+    <h2>🏋️ Completed Workouts</h2>
+    {% if workout_records %}
+        <table>
+            <thead><tr><th>Date</th><th>Workout Focus</th><th>Exercises</th><th>Duration</th></tr></thead>
+            <tbody>
+                {% for w in workout_records %}
+                <tr>
+                    <td>{{ w.date.strftime('%d %b %Y, %I:%M %p') }}</td>
+                    <td><strong>{{ w.day_focus }}</strong></td>
+                    <td>{{ w.exercises_completed }}</td>
+                    <td>{{ w.duration_mins }} mins</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}<p>No workouts logged yet.</p>{% endif %}
+
+    <hr style="margin: 25px 0; border: none; border-top: 1px solid #e2e8f0;">
+
+    <h2>🥗 Saved Diet Plans</h2>
+    {% if diet_records %}
+        <table>
+            <thead><tr><th>Date</th><th>Plan</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
+            <tbody>
+                {% for d in diet_records %}
+                <tr>
+                    <td>{{ d.date.strftime('%d %b %Y') }}</td>
+                    <td><strong>{{ d.diet_type }}</strong> ({{ d.goal }})</td>
+                    <td>{{ d.breakfast }}</td>
+                    <td>{{ d.lunch }}</td>
+                    <td>{{ d.dinner }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}<p>No diet plans saved yet.</p>{% endif %}
+
+    <hr style="margin: 25px 0; border: none; border-top: 1px solid #e2e8f0;">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <div>
+            <h2>⚖️ BMI History</h2>
+            {% if bmi_records %}
+                <table>
+                    <thead><tr><th>Date</th><th>BMI</th><th>Category</th></tr></thead>
+                    <tbody>
+                        {% for b in bmi_records %}
+                        <tr><td>{{ b.date.strftime('%d %b %Y') }}</td><td><strong>{{ b.bmi_value }}</strong></td><td>{{ b.category }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}<p>No BMI records found.</p>{% endif %}
+        </div>
+        <div>
+            <h2>🔥 Calorie History</h2>
+            {% if calorie_records %}
+                <table>
+                    <thead><tr><th>Date</th><th>Calories</th></tr></thead>
+                    <tbody>
+                        {% for c in calorie_records %}
+                        <tr><td>{{ c.date.strftime('%d %b %Y') }}</td><td><strong>{{ c.calories }} kcal</strong></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}<p>No calorie records found.</p>{% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

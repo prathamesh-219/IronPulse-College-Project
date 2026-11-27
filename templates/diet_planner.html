@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Diet Planner - IronPulse{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 750px; margin: 0 auto;">
+    <h1>🥗 Personalized Diet Planner</h1>
+    <p class="subtitle">Choose your dietary preference and fitness goal to generate a balanced 3-meal plan.</p>
+    <form method="POST">
+        <div class="form-group">
+            <label>Dietary Preference</label>
+            <select name="diet" required>
+                <option value="vegetarian">Vegetarian (Paneer, Dal, Milk, Veggies)</option>
+                <option value="vegan">Vegan (Plant-Based: Tofu, Lentils, Nuts)</option>
+                <option value="non_vegetarian">Non-Vegetarian (Eggs, Chicken, Fish)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Fitness Goal</label>
+            <select name="goal" required>
+                <option value="weight_loss">Weight Loss (Calorie Deficit)</option>
+                <option value="weight_maintenance">Weight Maintenance (Balanced)</option>
+                <option value="weight_gain">Muscle & Weight Gain (Calorie Surplus)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-full">Generate & Save Diet Plan</button>
+    </form>
+
+    {% if meal_plan %}
+        <hr style="margin: 25px 0; border: none; border-top: 1px solid #e2e8f0;">
+        <h2>Your Recommended {{ selected_diet }} Plan ({{ selected_goal }})</h2>
+        <div class="meal-grid">
+            {% for item in meal_plan %}
+            <div class="meal-card">
+                <h3>{{ item.meal }}</h3>
+                <p>{{ item.food }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
