@@ -1,0 +1,11 @@
+IRONPULSE - RENDER DEPLOYMENT
+
+1. Push this entire project folder to a GitHub repository.
+2. In Render, create New > Web Service and connect that GitHub repository.
+3. Runtime: Python. Build Command: pip install -r requirements.txt
+4. Start Command: gunicorn app:app
+5. Add environment variables: SECRET_KEY=<long-random-secret>; DATABASE_PATH=/var/data/ironpulse.db
+6. To preserve SQLite data, attach a Persistent Disk mounted at /var/data. Without a persistent disk, data can be lost on redeploy/restart.
+7. Deploy. Render will provide the public onrender.com URL.
+
+Do not commit real secrets or your local SQLite database to GitHub.
